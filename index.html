@@ -104,7 +104,7 @@
     }
     .item:last-child { border-bottom: 0; }
     .item label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; flex: 1; }
-    .meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+    .meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; line-height: 1.4; }
     .price { font-weight: 700; color: var(--silver); white-space: nowrap; }
     .qty, .select, .input {
       padding: 7px 10px;
@@ -137,7 +137,7 @@
     }
     .est-total { font-size: 20px; font-weight: 800; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .note-foot { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: center; }
+    .note-foot { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: center; line-height: 1.4; }
     .hidden { display: none; }
   </style>
 </head>
@@ -145,7 +145,7 @@
   <main class="wrap">
     <section class="poster">
       <div class="hero">
-        <div class="badge">Aroneanu &amp; împrejurimi • Preluare &amp; predare</div>
+        <div class="badge">Aroneanu (transport 0 RON) • Împrejurimi la cerere</div>
         <h1>SERVICII PC &amp; LAPTOP</h1>
         <p class="sub">Asamblare • Configurare • Mentenanță Hardware &amp; Software</p>
         <a id="waTop" class="btn" href="https://wa.me/40770936786?text=Salut!%20Am%20v%C4%83zut%20site-ul%20de%20servicii%20PC." target="_blank" rel="noopener">
@@ -269,165 +269,27 @@
       </div>
 
       <div id="info" class="panel hidden">
-        <div class="item"><div><strong>Garanție</strong><div class="meta">Rambursare integrală a manoperei în caz de nerezolvare</div></div></div>
-        <div class="item"><div><strong>Transparență</strong><div class="meta">Intervențiile sunt înregistrate video</div></div></div>
-        <div class="item"><div><strong>Ce să pregătești înainte</strong><div class="meta">Backup la datele importante, încărcătorul la laptop și conturile/parolele necesare</div></div></div>
-        <div class="item"><div><strong>Limitări</strong><div class="meta">Nu răspundem pentru date nesalvate sau defecțiuni preexistente</div></div></div>
+        <div class="item"><div><strong>Dovadă la primire &amp; acord</strong><div class="meta">La predare se face poză/video cu starea echipamentului și se confirmă în scris pe WhatsApp estimarea înainte de începerea lucrării.</div></div></div>
+        <div class="item"><div><strong>Plată &amp; avans</strong><div class="meta">Plata se face la finalizarea lucrării. Pentru estimări peste 300 RON se achită un avans de 50 RON. Piesele comandate se plătesc integral în avans.</div></div></div>
+        <div class="item"><div><strong>Drept de retenție &amp; predare</strong><div class="meta">Echipamentul nu se predă „pe încredere” — predarea se face exclusiv după confirmarea plății integrale (inclusiv eventualele taxe de depozitare).</div></div></div>
+        <div class="item"><div><strong>Depozitare &amp; neridicare (10 RON / zi)</strong><div class="meta">După 3 zile de la anunțul de finalizare se aplică o taxă de depozitare de 10 RON / zi. Dacă echipamentul rămâne neachitat/neridicat peste 14 zile, se trimite notificare scrisă cu termen final pentru recuperare și achitarea integrală a sumelor datorate.</div></div></div>
+        <div class="item"><div><strong>Transport</strong><div class="meta">În Aroneanu: 0 RON (dus-întors). În afara Aroneanu: orientativ +15 RON / +20 RON / +25 RON (în trepte de +5 RON, în funcție de distanță și disponibilitate, fără mașină proprie momentan).</div></div></div>
+        <div class="item"><div><strong>Garanție &amp; transparență</strong><div class="meta">Rambursare integrală a manoperei în caz de nerezolvare. Intervențiile sunt înregistrate video.</div></div></div>
+        <div class="item"><div><strong>Ce să pregătești înainte</strong><div class="meta">Backup la datele importante, încărcătorul la laptop și conturile/parolele necesare.</div></div></div>
+        <div class="item"><div><strong>Limitări</strong><div class="meta">Nu răspundem pentru date nesalvate sau defecțiuni preexistente.</div></div></div>
       </div>
 
       <div class="extra-grid">
         <label class="field">
-          <span>Predare / preluare</span>
+          <span>Transport (dus-întors / zonă)</span>
           <select id="deliveryMode" class="select">
-            <option value="Predare personală în Aroneanu">Predare personală în Aroneanu</option>
-            <option value="Ridicare & predare (împrejurimi)">Ridicare &amp; predare (împrejurimi)</option>
+            <option value="Aroneanu (dus-întors)" data-price="0">Aroneanu — 0 RON (dus-întors)</option>
+            <option value="Zonă apropiată (orientativ)" data-price="15">Zonă apropiată — +15 RON</option>
+            <option value="Iași — mai aproape (orientativ)" data-price="20">Iași (mai aproape) — +20 RON</option>
+            <option value="Iași — mai departe (orientativ)" data-price="25">Iași (mai departe) — +25 RON</option>
+            <option value="Distanță mare / la cerere" data-price="30">Distanță mare — +30 RON (sau la cerere)</option>
           </select>
         </label>
         <label class="field">
           <span>Notă scurtă (opțional)</span>
-          <input id="noteInput" class="input" type="text" maxlength="140" placeholder="Ex: se stinge în jocuri, model laptop..." />
-        </label>
-      </div>
-
-      <div class="est">
-        <div>
-          <div class="meta">Estimare orientativă (manoperă, fără piese)</div>
-          <div id="totalText" class="est-total">Total: 0 RON</div>
-          <div id="quoteNote" class="meta hidden">Include și opțiuni „la cerere”</div>
-        </div>
-        <div class="actions">
-          <button id="copyBtn" class="btn btn-ghost" type="button">Copiază estimarea</button>
-          <button id="resetBtn" class="btn btn-ghost" type="button">Resetează</button>
-          <a id="waEst" class="btn" href="https://wa.me/40770936786" target="_blank" rel="noopener">Trimite pe WhatsApp</a>
-        </div>
-      </div>
-
-      <div class="note-foot">Prețurile sunt orientative pentru manoperă și se confirmă înainte de începerea lucrării.</div>
-    </section>
-  </main>
-
-  <script>
-    const tabs = document.querySelectorAll('.tab');
-    const panels = {
-      std: document.getElementById('std'),
-      spec: document.getElementById('spec'),
-      info: document.getElementById('info')
-    };
-    tabs.forEach(t => t.addEventListener('click', () => {
-      tabs.forEach(x => x.classList.remove('active'));
-      t.classList.add('active');
-      Object.values(panels).forEach(p => p.classList.add('hidden'));
-      panels[t.dataset.tab].classList.remove('hidden');
-    }));
-
-    const osCheck = document.getElementById('osCheck');
-    const osChoice = document.getElementById('osChoice');
-    const osPriceLabel = document.getElementById('osPriceLabel');
-    const partsCheck = document.getElementById('partsCheck');
-    const partsQty = document.getElementById('partsQty');
-    const deliveryMode = document.getElementById('deliveryMode');
-    const noteInput = document.getElementById('noteInput');
-    const totalText = document.getElementById('totalText');
-    const quoteNote = document.getElementById('quoteNote');
-    const waEst = document.getElementById('waEst');
-    const copyBtn = document.getElementById('copyBtn');
-    const resetBtn = document.getElementById('resetBtn');
-
-    function getOsPrice() {
-      const opt = osChoice.selectedOptions[0];
-      const extra = Number(opt?.dataset.extra || 0);
-      return 40 + extra;
-    }
-
-    function buildSummary() {
-      let total = 0;
-      const lines = [];
-
-      document.querySelectorAll('.srv:checked').forEach(cb => {
-        if (cb.id === 'osCheck') {
-          const p = getOsPrice();
-          total += p;
-          lines.push(`- Instalare OS: ${osChoice.value.replace(/\s*\(\+5 RON\)/, '')} (${p} RON)`);
-          return;
-        }
-        const price = Number(cb.dataset.price || 0);
-        total += price;
-        const label = price === 0 ? 'GRATUIT' : (cb.id === 'laptopAdd' ? `+${price} RON` : `${price} RON`);
-        lines.push(`- ${cb.dataset.name} (${label})`);
-      });
-
-      const qty = Math.max(0, Number(partsQty.value || 0));
-      if (partsCheck.checked && qty > 0) {
-        const p = qty * 15;
-        total += p;
-        lines.push(`- Montaj componente individuale x${qty} (${p} RON)`);
-      }
-
-      const quotes = [...document.querySelectorAll('.srv-quote:checked')];
-      quotes.forEach(cb => lines.push(`- ${cb.dataset.name} (la cerere)`));
-
-      const osPrice = getOsPrice();
-      osPriceLabel.textContent = `${osPrice} RON`;
-
-      quoteNote.classList.toggle('hidden', quotes.length === 0);
-      const totalLabel = quotes.length > 0 ? `${total} RON + la cerere` : `${total} RON`;
-      totalText.textContent = `Total: ${totalLabel}`;
-
-      const note = noteInput.value.trim();
-      const extraLines = [`Predare: ${deliveryMode.value}`];
-      if (note) extraLines.push(`Notă: ${note}`);
-
-      const msg = lines.length
-        ? `Salut! Am făcut o estimare pe site:\n${lines.join('\n')}\n${extraLines.join('\n')}\nTotal estimat: ${totalLabel}`
-        : `Salut! Vreau o estimare pentru servicii PC.\n${extraLines.join('\n')}`;
-
-      return { msg, waHref: `https://wa.me/40770936786?text=${encodeURIComponent(msg)}` };
-    }
-
-    function updateEstimate() {
-      const { waHref } = buildSummary();
-      waEst.href = waHref;
-    }
-
-    document.querySelectorAll('.srv, .srv-quote').forEach(cb => cb.addEventListener('change', updateEstimate));
-    osChoice.addEventListener('change', () => {
-      osCheck.checked = true;
-      updateEstimate();
-    });
-    partsCheck.addEventListener('change', () => {
-      if (partsCheck.checked && Number(partsQty.value) === 0) partsQty.value = 1;
-      updateEstimate();
-    });
-    partsQty.addEventListener('input', () => {
-      if (Number(partsQty.value) > 0) partsCheck.checked = true;
-      updateEstimate();
-    });
-    deliveryMode.addEventListener('change', updateEstimate);
-    noteInput.addEventListener('input', updateEstimate);
-
-    copyBtn.addEventListener('click', async () => {
-      const { msg } = buildSummary();
-      try {
-        await navigator.clipboard.writeText(msg);
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = 'Copiat!';
-        setTimeout(() => { copyBtn.textContent = prev; }, 1400);
-      } catch {
-        copyBtn.textContent = 'Nu s-a putut copia';
-      }
-    });
-
-    resetBtn.addEventListener('click', () => {
-      document.querySelectorAll('.srv, .srv-quote').forEach(cb => { cb.checked = false; });
-      document.querySelector('.srv[data-name="Diagnoză tehnică"]').checked = true;
-      osChoice.selectedIndex = 0;
-      partsQty.value = 0;
-      deliveryMode.selectedIndex = 0;
-      noteInput.value = '';
-      updateEstimate();
-    });
-
-    updateEstimate();
-  </script>
-</body>
-</html>
+          <input id="noteInput" class="input" type="text" maxlength="140" placeholder
