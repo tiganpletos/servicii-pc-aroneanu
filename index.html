@@ -22,7 +22,7 @@
       background-color: #0a0c0f;
       background-image:
         linear-gradient(180deg, rgba(8, 10, 14, 0.82), rgba(10, 13, 18, 0.92)),
-        var(--bg-poster, url('poster-bg.jpg'));
+        url('banner.png');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -32,7 +32,7 @@
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 28px 22px;
-      background: rgba(12, 15, 20, 0.76);
+      background: rgba(12, 15, 20, 0.78);
       backdrop-filter: blur(10px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
@@ -80,14 +80,37 @@
     .item {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 14px;
-      padding: 13px 0;
+      padding: 12px 0;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .item:last-child { border-bottom: 0; }
+    .item label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; flex: 1; }
     .meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
     .price { font-weight: 700; color: var(--silver); white-space: nowrap; }
+    .qty {
+      width: 64px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(10, 13, 18, 0.9);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .est {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .est-total { font-size: 20px; font-weight: 800; }
     .hidden { display: none; }
   </style>
 </head>
@@ -98,7 +121,7 @@
         <div class="badge">Aroneanu &amp; împrejurimi • Preluare &amp; predare</div>
         <h1>SERVICII PC &amp; LAPTOP</h1>
         <p class="sub">Asamblare • Configurare • Mentenanță Hardware &amp; Software</p>
-        <a class="btn" href="https://wa.me/40770936786?text=Salut!%20Am%20v%C4%83zut%20site-ul%20de%20servicii%20PC." target="_blank" rel="noopener">
+        <a id="waTop" class="btn" href="https://wa.me/40770936786?text=Salut!%20Am%20v%C4%83zut%20site-ul%20de%20servicii%20PC." target="_blank" rel="noopener">
           WhatsApp: 0770 936 786 (prefer mesaj)
         </a>
       </div>
@@ -110,17 +133,21 @@
       </div>
 
       <div id="std" class="panel">
-        <div class="item"><div><strong>Diagnoză tehnică</strong><div class="meta">Identificare problemă</div></div><span class="price">GRATUIT</span></div>
-        <div class="item"><div><strong>Consultanță &amp; recomandări upgrade</strong></div><span class="price">GRATUIT</span></div>
-        <div class="item"><div><strong>Intervenții / reparații</strong></div><span class="price">50 RON</span></div>
-        <div class="item"><div><strong>Optimizare performanță sistem</strong></div><span class="price">20 RON</span></div>
-        <div class="item"><div><strong>Instalare Windows</strong></div><span class="price">35 RON</span></div>
-        <div class="item"><div><strong>Instalare OS customizat</strong></div><span class="price">45 RON</span></div>
-        <div class="item"><div><strong>Activare licență Windows</strong></div><span class="price">15 RON</span></div>
-        <div class="item"><div><strong>Mentenanță</strong><div class="meta">Curățare, pastă termică &amp; testare temperaturi</div></div><span class="price">45 RON</span></div>
-        <div class="item"><div><strong>Instalare drivere &amp; software esențial</strong></div><span class="price">20 RON</span></div>
-        <div class="item"><div><strong>Asamblare completă</strong><div class="meta">Include cable management</div></div><span class="price">100 RON</span></div>
-        <div class="item"><div><strong>Montaj componente individuale</strong><div class="meta">Cable management inclus doar în zona intervenției</div></div><span class="price">15 RON / piesă</span></div>
+        <div class="item"><label><input type="checkbox" class="srv" data-name="Diagnoză tehnică" data-price="0" checked><div><strong>Diagnoză tehnică</strong><div class="meta">Identificare problemă</div></div></label><span class="price">GRATUIT</span></div>
+        <div class="item"><label><input type="checkbox" class="srv" data-name="Consultanță & recomandări upgrade" data-price="0"><div><strong>Consultanță &amp; recomandări upgrade</strong></div></label><span class="price">GRATUIT</span></div>
+        <div class="item"><label><input type="checkbox" class="srv" data-name="Intervenții / reparații" data-price="50"><div><strong>Intervenții / reparații</strong></div></label><span class="price">50 RON</span></div>
+        <div class="item"><label><input type="checkbox" class="srv" data-name="Optimizare performanță sistem" data-price="20"><div><strong>Optimizare performanță sistem</strong></div></label><span class="price">20 RON</span></div>
+        <div class="item"><label><input type="checkbox" class="srv" data-name="Instalare Windows" data-price="35"><div><strong>Instalare Windows</strong></div></label><span class="price">35 RON</span></div>
+        <div class="item"><label><input type="checkbox" class="srv" data-name="Instalare OS customizat" data-price="45"><div><strong>Instalare OS customizat</strong></div></label><span class="price">45 RON</span></div>
+        <div class="item"><label><input type="checkbox" class="srv" data-name="Activare licență Windows" data-price="15"><div><strong>Activare licență Windows</strong></div></label><span class="price">15 RON</span></div>
+        <div class="item"><label><input type="checkbox" class="srv" data-name="Mentenanță" data-price="45"><div><strong>Mentenanță</strong><div class="meta">Curățare, pastă termică &amp; testare temperaturi</div></div></label><span class="price">45 RON</span></div>
+        <div class="item"><label><input type="checkbox" class="srv" data-name="Instalare drivere & software esențial" data-price="20"><div><strong>Instalare drivere &amp; software esențial</strong></div></label><span class="price">20 RON</span></div>
+        <div class="item"><label><input type="checkbox" class="srv" data-name="Asamblare completă" data-price="100"><div><strong>Asamblare completă</strong><div class="meta">Include cable management</div></div></label><span class="price">100 RON</span></div>
+        <div class="item">
+          <label><input type="checkbox" id="partsCheck" data-name="Montaj componente individuale" data-price="15"><div><strong>Montaj componente individuale</strong><div class="meta">Cable management inclus doar în zona intervenției</div></div></label>
+          <input id="partsQty" class="qty" type="number" min="0" max="20" value="0" aria-label="Număr piese" />
+          <span class="price">15 RON / piesă</span>
+        </div>
       </div>
 
       <div id="spec" class="panel hidden">
@@ -134,6 +161,14 @@
         <div class="item"><div><strong>Garanție</strong><div class="meta">Rambursare integrală a manoperei în caz de nerezolvare</div></div></div>
         <div class="item"><div><strong>Transparență</strong><div class="meta">Intervențiile sunt înregistrate video</div></div></div>
         <div class="item"><div><strong>Limitări</strong><div class="meta">Nu răspundem pentru date nesalvate sau defecțiuni preexistente</div></div></div>
+      </div>
+
+      <div class="est">
+        <div>
+          <div class="meta">Estimare orientativă</div>
+          <div id="totalText" class="est-total">Total: 0 RON</div>
+        </div>
+        <a id="waEst" class="btn" href="https://wa.me/40770936786" target="_blank" rel="noopener">Trimite estimarea pe WhatsApp</a>
       </div>
     </section>
   </main>
@@ -151,6 +186,46 @@
       Object.values(panels).forEach(p => p.classList.add('hidden'));
       panels[t.dataset.tab].classList.remove('hidden');
     }));
+
+    const partsCheck = document.getElementById('partsCheck');
+    const partsQty = document.getElementById('partsQty');
+    const totalText = document.getElementById('totalText');
+    const waEst = document.getElementById('waEst');
+
+    function updateEstimate() {
+      let total = 0;
+      const lines = [];
+
+      document.querySelectorAll('.srv:checked').forEach(cb => {
+        const price = Number(cb.dataset.price || 0);
+        total += price;
+        lines.push(`- ${cb.dataset.name} (${price === 0 ? 'GRATUIT' : price + ' RON'})`);
+      });
+
+      const qty = Math.max(0, Number(partsQty.value || 0));
+      if (partsCheck.checked && qty > 0) {
+        const p = qty * 15;
+        total += p;
+        lines.push(`- Montaj componente individuale x${qty} (${p} RON)`);
+      }
+
+      totalText.textContent = `Total: ${total} RON`;
+      const msg = lines.length
+        ? `Salut! Am făcut o estimare pe site:\n${lines.join('\n')}\nTotal estimat: ${total} RON`
+        : 'Salut! Vreau o estimare pentru servicii PC.';
+      waEst.href = `https://wa.me/40770936786?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll('.srv').forEach(cb => cb.addEventListener('change', updateEstimate));
+    partsCheck.addEventListener('change', () => {
+      if (partsCheck.checked && Number(partsQty.value) === 0) partsQty.value = 1;
+      updateEstimate();
+    });
+    partsQty.addEventListener('input', () => {
+      if (Number(partsQty.value) > 0) partsCheck.checked = true;
+      updateEstimate();
+    });
+    updateEstimate();
   </script>
 </body>
 </html>
