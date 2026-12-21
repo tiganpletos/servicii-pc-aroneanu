@@ -138,8 +138,186 @@
       </div>
 
       <div id="std" class="panel">
-        <div class="item"><label><input type="checkbox" class="srv" data-name="Diagnoză tehnică" data-price="0" checked><div><strong>Diagnoză tehnică</strong><div class="meta">Identificare problemă</div></div></label><span class="price">GRATUIT</span></div>
-        <div class="item"><label><input type="checkbox" class="srv" data-name="Consultanță & recomandări upgrade" data-price="0"><div><strong>Consultanță &amp; recomandări upgrade</strong></div></label><span class="price">GRATUIT</span></div>
-        <div class="item"><label><input type="checkbox" class="srv" data-name="Intervenții / reparații" data-price="50"><div><strong>Intervenții / reparații</strong></div></label><span class="price">50 RON</span></div>
-        <div class="item"><label><input type="checkbox" class="srv" data-name="Optimizare performanță sistem" data-price="20"><div><strong>Optimizare performanță sistem</strong></div></label><span class="price">20 RON</span></div>
-        <div class="item"><label><input type="checkbox"
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Diagnoză tehnică" data-price="0" checked>
+            <div><strong>Diagnoză tehnică</strong><div class="meta">Identificare problemă (verificare de bază)</div></div>
+          </label>
+          <span class="price">GRATUIT</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Consultanță scurtă (la intervenție)" data-price="0">
+            <div><strong>Consultanță scurtă</strong><div class="meta">Orientativă, legată de o lucrare</div></div>
+          </label>
+          <span class="price">GRATUIT</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Audit upgrade / Configurație (fără montaj)" data-price="25">
+            <div><strong>Audit upgrade / Configurație la cerere</strong><div class="meta">Listă piese, compatibilități &amp; verificare SH fără montaj</div></div>
+          </label>
+          <span class="price">25 RON</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Intervenții / reparații" data-price="50">
+            <div><strong>Intervenții / reparații</strong></div>
+          </label>
+          <span class="price">50 RON</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Optimizare performanță sistem" data-price="20">
+            <div><strong>Optimizare performanță sistem</strong></div>
+          </label>
+          <span class="price">20 RON</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Instalare Windows" data-price="40">
+            <div><strong>Instalare Windows</strong></div>
+          </label>
+          <span class="price">40 RON</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Instalare OS customizat" data-price="45">
+            <div><strong>Instalare OS customizat</strong></div>
+          </label>
+          <span class="price">45 RON</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Activare licență Windows" data-price="15">
+            <div><strong>Activare licență Windows</strong></div>
+          </label>
+          <span class="price">15 RON</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Mentenanță" data-price="45">
+            <div><strong>Mentenanță</strong><div class="meta">Curățare, pastă termică &amp; testare temperaturi</div></div>
+          </label>
+          <span class="price">45 RON</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Instalare drivere & software esențial" data-price="20">
+            <div><strong>Instalare drivere &amp; software esențial</strong></div>
+          </label>
+          <span class="price">20 RON</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv" data-name="Asamblare PC Standard" data-price="100">
+            <div><strong>Asamblare PC Standard</strong><div class="meta">Carcasă, CPU, placă de bază, RAM, stocare, GPU, sursă pe aer + cable management de bază</div></div>
+          </label>
+          <span class="price">100 RON</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" id="partsCheck" data-name="Montaj componente individuale" data-price="15">
+            <div><strong>Montaj componente individuale</strong><div class="meta">Cable management inclus doar în zona intervenției</div></div>
+          </label>
+          <input id="partsQty" class="qty" type="number" min="0" max="20" value="0" aria-label="Număr piese" />
+          <span class="price">15 RON / piesă</span>
+        </div>
+      </div>
+
+      <div id="spec" class="panel hidden">
+        <div class="item">
+          <label><input type="checkbox" class="srv-quote" data-name="Asamblare PC Pro / Custom (AIO ecran, RGB/controllere, SFF, tubing)">
+            <div><strong>Asamblare PC Pro / Custom</strong><div class="meta">AIO cu display, routing complex, carcase SFF/fishbowl sau tubing</div></div>
+          </label>
+          <span class="price">la cerere</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv-quote" data-name="BSOD / restartări / diagnoză extinsă">
+            <div><strong>BSOD / restartări / diagnoză extinsă</strong></div>
+          </label>
+          <span class="price">la cerere</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv-quote" data-name="Backup date înainte de reinstalare">
+            <div><strong>Backup date înainte de reinstalare</strong></div>
+          </label>
+          <span class="price">la cerere</span>
+        </div>
+        <div class="item">
+          <label><input type="checkbox" class="srv-quote" data-name="Pachet mentenanță + OS">
+            <div><strong>Pachet mentenanță + OS</strong></div>
+          </label>
+          <span class="price">ofertă</span>
+        </div>
+      </div>
+
+      <div id="info" class="panel hidden">
+        <div class="item"><div><strong>Garanție</strong><div class="meta">Rambursare integrală a manoperei în caz de nerezolvare</div></div></div>
+        <div class="item"><div><strong>Transparență</strong><div class="meta">Intervențiile sunt înregistrate video</div></div></div>
+        <div class="item"><div><strong>Limitări</strong><div class="meta">Nu răspundem pentru date nesalvate sau defecțiuni preexistente</div></div></div>
+      </div>
+
+      <div class="est">
+        <div>
+          <div class="meta">Estimare orientativă</div>
+          <div id="totalText" class="est-total">Total: 0 RON</div>
+          <div id="quoteNote" class="meta hidden">Include și opțiuni „la cerere”</div>
+        </div>
+        <a id="waEst" class="btn" href="https://wa.me/40770936786" target="_blank" rel="noopener">Trimite estimarea pe WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = {
+      std: document.getElementById('std'),
+      spec: document.getElementById('spec'),
+      info: document.getElementById('info')
+    };
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      Object.values(panels).forEach(p => p.classList.add('hidden'));
+      panels[t.dataset.tab].classList.remove('hidden');
+    }));
+
+    const partsCheck = document.getElementById('partsCheck');
+    const partsQty = document.getElementById('partsQty');
+    const totalText = document.getElementById('totalText');
+    const quoteNote = document.getElementById('quoteNote');
+    const waEst = document.getElementById('waEst');
+
+    function updateEstimate() {
+      let total = 0;
+      const lines = [];
+
+      document.querySelectorAll('.srv:checked').forEach(cb => {
+        const price = Number(cb.dataset.price || 0);
+        total += price;
+        lines.push(`- ${cb.dataset.name} (${price === 0 ? 'GRATUIT' : price + ' RON'})`);
+      });
+
+      const qty = Math.max(0, Number(partsQty.value || 0));
+      if (partsCheck.checked && qty > 0) {
+        const p = qty * 15;
+        total += p;
+        lines.push(`- Montaj componente individuale x${qty} (${p} RON)`);
+      }
+
+      const quotes = [...document.querySelectorAll('.srv-quote:checked')];
+      quotes.forEach(cb => {
+        lines.push(`- ${cb.dataset.name} (la cerere)`);
+      });
+
+      quoteNote.classList.toggle('hidden', quotes.length === 0);
+      totalText.textContent = quotes.length > 0 ? `Total: ${total} RON + la cerere` : `Total: ${total} RON`;
+
+      const msg = lines.length
+        ? `Salut! Am făcut o estimare pe site:\n${lines.join('\n')}\nTotal estimat: ${totalText.textContent.replace('Total: ', '')}`
+        : 'Salut! Vreau o estimare pentru servicii PC.';
+      waEst.href = `https://wa.me/40770936786?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll('.srv, .srv-quote').forEach(cb => cb.addEventListener('change', updateEstimate));
+    partsCheck.addEventListener('change', () => {
+      if (partsCheck.checked && Number(partsQty.value) === 0) partsQty.value = 1;
+      updateEstimate();
+    });
+    partsQty.addEventListener('input', () => {
+      if (Number(partsQty.value) > 0) partsCheck.checked = true;
+      updateEstimate();
+    });
+    updateEstimate();
+  </script>
+</body>
+</html>
